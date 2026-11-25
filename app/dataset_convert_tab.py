@@ -15,6 +15,7 @@ from PyQt6.QtWidgets import (
 # Static imports so PyInstaller picks them up.
 from DatasetConverter import Anylabeling2DinoUpernet as _dino_conv
 from DatasetConverter import Anylabeling2RFDETR as _rfdetr_conv
+from DatasetConverter import Anylabeling2Yolo as _yolo_conv
 
 
 # ── Dataset-converter registry ────────────────────────────────────────────────
@@ -53,6 +54,24 @@ DATASET_CONVERTERS: dict[str, dict] = {
             ("ignore",    "list",  "",   "Ignore classes (space-sep)"),
             ("val_ratio", "float", 0.15, "Val ratio"),
             ("seed",      "int",   42,   "Seed"),
+        ],
+    },
+    "AnyLabeling → YOLO (detect)": {
+        "icon":   "🟩",
+        "desc":   "LabelMe → Ultralytics YOLO detect (data.yaml + train/valid). "
+                  "Images without JSON become background samples (empty .txt).",
+        "runner": lambda p: _yolo_conv.run(
+            src=p["src"], dst=p["dst"],
+            ignore=p["ignore"], classes=p["classes"] or None,
+            val_ratio=p["val_ratio"], seed=p["seed"],
+        ),
+        "fields": [
+            ("src",       "dir",   "",     "Source folder"),
+            ("dst",       "dir",   "",     "Output folder"),
+            ("classes",   "list",  "NG",   "Class list ordered by id (space-sep). Empty = auto-discover"),
+            ("ignore",    "list",  "",     "Ignore classes (space-sep)"),
+            ("val_ratio", "float", 0.1,    "Val ratio"),
+            ("seed",      "int",   42,     "Seed"),
         ],
     },
 }
