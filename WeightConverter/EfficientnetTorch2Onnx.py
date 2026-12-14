@@ -22,12 +22,12 @@ from MemoLib.Model.BaseModel.eClassificationModel import eEfficientNetModel
 
 
 # -- Config --
-WEIGHTS_DIR   = r"D:\Nghia\Python-Workspace\MemoTrainer\TrainResult"
+WEIGHTS_DIR   = r"D:\Nghia\Python-Workspace\MemoTrainer\TrainResult\AxuanCoNguocXuoi_20261205_095121\Weights"
 
 # Fallback neu auto-detect that bai (e.g. V2 variants)
-ARCHITECTURE  = eEfficientNetModel.B0
+ARCHITECTURE  = eEfficientNetModel.B2
 NUM_CLASSES   = 2
-IMAGE_SIZE    = 224
+IMAGE_SIZE    = 256
 WEIGHT_GLOB   = "*.pth"
 
 # Dynamic batch export config (H/W FIXED, chi batch dynamic)

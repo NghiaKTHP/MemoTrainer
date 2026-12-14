@@ -301,14 +301,14 @@ def run(weights: str, source: str, out: str, arch: str = "VIT_BASE",
 
 def main() -> None:
     p = argparse.ArgumentParser(description="DinoV3PMT inference")
-    p.add_argument("--weights",     default=r"D:\temp\LGFPPCB\last.pth",
+    p.add_argument("--weights",     default=r"E:\TempData\TapeInspection\TestSegment\best.pth",
                    help="Path to .pth checkpoint")
-    p.add_argument("--source",      default=r"E:\TempData\LG_FPCB\temp",
+    p.add_argument("--source",      default=r"E:\TempData\TapeInspection\TestSegment\Pos1_0",
                    help="Image / folder / video path")
-    p.add_argument("--out",         default=r"E:\TempData\LG_FPCB\temp_pmt")
+    p.add_argument("--out",         default=r"E:\TempData\TapeInspection\TestSegment\Pos1_0_out")
     p.add_argument("--arch",        default="VIT_SMALL",
                    choices=list(_ARCH_MAP.keys()))
-    p.add_argument("--image-size",  type=int, default=640,
+    p.add_argument("--image-size",  type=int, default=224,
                    help="Input resolution (must match training; rounded up "
                         "to multiple of 16 for the ViT patch grid)")
     p.add_argument("--num-queries", type=int, default=100,

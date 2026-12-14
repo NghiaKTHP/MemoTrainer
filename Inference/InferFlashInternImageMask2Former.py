@@ -289,14 +289,14 @@ def run(weights: str, source: str, out: str, arch: str = "FLASH_T",
 def main() -> None:
     p = argparse.ArgumentParser(description="FlashInternImage-Mask2Former inference")
     p.add_argument("--weights",
-                   default=r"D:\Nghia\MemoTrainer\TrainResult\LG_PCBV5_DIEP_20260917_200913\Weights\best.pth",
+                   default=r"E:\TempData\TapeInspection\TestSegment\last.pth",
                    help="Path to .pth checkpoint")
-    p.add_argument("--source",      default=r"E:\TempData\LG_FPCB\temp",
+    p.add_argument("--source",      default=r"E:\TempData\TapeInspection\TestSegment\Pos1_0",
                    help="Image / folder / video path")
-    p.add_argument("--out",         default=r"E:\TempData\LG_FPCB\temp_flash_m2f")
+    p.add_argument("--out",         default=r"E:\TempData\TapeInspection\TestSegment\Pos1_0_out")
     p.add_argument("--arch",        default="FLASH_T",
                    choices=list(_ARCH_MAP.keys()))
-    p.add_argument("--image-size",  type=int, default=640,
+    p.add_argument("--image-size",  type=int, default=224,
                    help="Input resolution (must match training; multiple of 32)")
     p.add_argument("--num-queries", type=int, default=100,
                    help="Mask2Former decoder queries (must match training)")
